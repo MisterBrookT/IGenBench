@@ -6,6 +6,13 @@ versioning follows [PEP 440](https://peps.python.org/pep-0440/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- Warn when `gemini-2.5-pro` is used as evaluator with the Google provider, which now answers with `gemini-3.8-flash`.
+
+---
+
 ## [0.1.0] — 2026-06
 
 ### Added
