@@ -50,6 +50,8 @@ igenbench batch-eval --data-dir hf_datasets/data/ --gen-model gemini-2.5-flash-i
 igenbench score --output-dir outputs/ --by-source --by-type
 ```
 
+> **Evaluator notice:** Google retired `gemini-2.5-pro`. Since December 1, 2026 the Gemini API answers that name with `gemini-3.8-flash` ([Google's notice](https://ai.google.dev/gemini-api/docs/deprecations)), so new runs with `--provider google --model gemini-2.5-pro` are not comparable with the table above. IGenBench prints a warning in this case. A replacement evaluator is being chosen in [#9](https://github.com/MisterBrookT/IGenBench/issues/9).
+
 Use `igenbench gen` / `igenbench eval` with `--info-path` for a single item, and `--help` on any command for all options. Replicate is generation only and needs `uv sync --extra replicate`.
 
 To add your own model, subclass `LLMCaller` in [`igenbench/utils/llm/llm_caller.py`](igenbench/utils/llm/llm_caller.py), register it with `@register_caller("my_provider")`, and pass `--provider my_provider`.

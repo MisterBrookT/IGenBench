@@ -3,7 +3,9 @@
 from dataclasses import dataclass, field
 from typing import Optional
 
+from igenbench.defaults import REROUTED_GOOGLE_EVALUATORS
 from igenbench.utils.llm.client import LLMClient
+from igenbench.utils.logger import logger
 
 
 @dataclass
@@ -67,4 +69,11 @@ class EvalWorkflowConfig(WorkflowConfig):
     def validate(self) -> None:
         """Validate evaluation-specific configuration."""
         super().validate()
-        # Add any evaluation-specific validation here if needed
+
+        served_by = REROUTED_GOOGLE_EVALUATORS.get(self.model)
+        if served_by and self.provider.lower() == "google":
+            logger.warning(
+                f"Google has retired {self.model}: the Gemini API now answers this "
+                f"name with {served_by}. The scores will be saved as {self.model}, "
+                "but they are not comparable with the paper's table."
+            )
