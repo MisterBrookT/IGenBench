@@ -129,6 +129,12 @@ uv run igenbench gen \
 
 ---
 
+## Paper Artifacts
+
+Generated images, human labels and evaluator verdicts from the paper live in the private Hugging Face dataset `Brookseeworld/IGenBench-Paper-Artifacts` (access: repo owner). They use older item ids than the public dataset; see its README.
+
+---
+
 ## Output Directory Layout
 
 ```
