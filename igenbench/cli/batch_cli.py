@@ -5,7 +5,11 @@ from pathlib import Path
 import typer
 
 from igenbench.cli.main import app
-from igenbench.defaults import DEFAULT_EVALUATION_MODEL, DEFAULT_GENERATION_MODEL
+from igenbench.defaults import (
+    DEFAULT_EVALUATION_MODEL,
+    DEFAULT_EVALUATION_PROVIDER,
+    DEFAULT_GENERATION_MODEL,
+)
 from igenbench.utils.logger import logger
 from igenbench.workflow.eval_workflow import EvalWorkflow
 from igenbench.workflow.gen_workflow import GenWorkflow
@@ -68,7 +72,9 @@ def cmd_batch_eval(
     gen_model: str = typer.Option(
         ..., "--gen-model", help="Name of the model that generated the images"
     ),
-    provider: str = typer.Option("google", "--provider", help="LLM provider to use"),
+    provider: str = typer.Option(
+        DEFAULT_EVALUATION_PROVIDER, "--provider", help="LLM provider to use"
+    ),
     model: str = typer.Option(
         DEFAULT_EVALUATION_MODEL, "--model", help="Model name for evaluation"
     ),

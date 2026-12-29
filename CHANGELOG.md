@@ -11,6 +11,9 @@ versioning follows [PEP 440](https://peps.python.org/pep-0440/).
 ### Added
 - Warn when `gemini-2.5-pro` is used as evaluator with the Google provider, which now answers with `gemini-3.8-flash`.
 
+### Changed
+- `eval` and `batch-eval` now default to `--provider openrouter --model deepseek/deepseek-v4.1-flash-1214` (before: `google`, `gemini-2.5-pro`). To evaluate with a Gemini model, pass `--provider google` as well. Scores are not comparable with the paper's table.
+
 ---
 
 ## [0.1.0] — 2026-06

@@ -39,18 +39,21 @@ cd IGenBench
 uv sync            # or: pip install -e .
 
 hf download Brookseeworld/IGenBench-Dataset --repo-type dataset --local-dir hf_datasets
-export GOOGLE_API_KEY=...   # or OPENROUTER_API_KEY / REPLICATE_API_TOKEN
+export GOOGLE_API_KEY=...       # generation in the example below
+export OPENROUTER_API_KEY=...   # default evaluator
 ```
 
 Generate, evaluate and score the full dataset (interrupted runs resume automatically):
 
 ```bash
 igenbench batch-gen  --data-dir hf_datasets/data/ --provider google --model gemini-2.5-flash-image
-igenbench batch-eval --data-dir hf_datasets/data/ --gen-model gemini-2.5-flash-image --provider google --model gemini-2.5-pro
+igenbench batch-eval --data-dir hf_datasets/data/ --gen-model gemini-2.5-flash-image
 igenbench score --output-dir outputs/ --by-source --by-type
 ```
 
-> **Evaluator notice:** Google retired `gemini-2.5-pro`. Since December 1, 2026 the Gemini API answers that name with `gemini-3.8-flash` ([Google's notice](https://ai.google.dev/gemini-api/docs/deprecations)), so new runs with `--provider google --model gemini-2.5-pro` are not comparable with the table above. IGenBench prints a warning in this case. A replacement evaluator is being chosen in [#9](https://github.com/MisterBrookT/IGenBench/issues/9).
+> **Evaluator notice:** Google retired `gemini-2.5-pro`. Since December 1, 2026 the Gemini API answers that name with `gemini-3.8-flash` ([Google's notice](https://ai.google.dev/gemini-api/docs/deprecations)), so new runs with `--provider google --model gemini-2.5-pro` are not comparable with the table above. IGenBench prints a warning in this case.
+>
+> The default evaluator is now `deepseek/deepseek-v4.1-flash-1214` through OpenRouter. On 1,112 human-labeled questions (29 cases, 4 image models) it gives the same answer as people on 88%, against 94% for `gemini-2.5-pro`, and ranks the 4 models in the same order. It passes more infographics in full than people do for Nanobanana-Pro (16 of 29, people 11), so read I-ACC with care. Compare only scores from the same evaluator.
 
 Use `igenbench gen` / `igenbench eval` with `--info-path` for a single item, and `--help` on any command for all options. Replicate is generation only and needs `uv sync --extra replicate`.
 
