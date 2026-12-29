@@ -3,7 +3,7 @@
 import typer
 
 from igenbench.cli.main import app
-from igenbench.defaults import DEFAULT_EVALUATION_MODEL
+from igenbench.defaults import DEFAULT_EVALUATION_MODEL, DEFAULT_EVALUATION_PROVIDER
 from igenbench.utils.logger import logger
 from igenbench.workflow.eval_workflow import EvalWorkflow
 from igenbench.vis_item import VISItem
@@ -17,7 +17,9 @@ def cmd_run_evaluation(
     gen_model: str = typer.Option(
         ..., "--gen-model", help="Name of the generation model that created the image"
     ),
-    provider: str = typer.Option("google", "--provider", help="LLM provider to use"),
+    provider: str = typer.Option(
+        DEFAULT_EVALUATION_PROVIDER, "--provider", help="LLM provider to use"
+    ),
     model: str = typer.Option(
         DEFAULT_EVALUATION_MODEL, "--model", help="Model name to use for evaluation"
     ),
